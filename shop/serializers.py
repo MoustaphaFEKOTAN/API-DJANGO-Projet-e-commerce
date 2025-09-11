@@ -28,6 +28,7 @@ class CategoryDetailSerializer(serializers.ModelSerializer):
         model = Category
         fields = ['id', 'date_created', 'date_updated', 'name', 'products']
 
+#Sans get_products, ca affichere tous les produits sans filtre, donc on lui passe la categorie actuelle via instance 
     def get_products(self, instance):
         # Le paramètre 'instance' est l'instance de la catégorie consultée.
         # Dans le cas d'une liste, cette méthode est appelée autant de fois qu'il y a
