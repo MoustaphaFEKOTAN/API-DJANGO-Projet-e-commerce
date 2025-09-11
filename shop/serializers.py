@@ -3,12 +3,22 @@ from rest_framework.serializers import ModelSerializer
  
 from shop.models import Article, Category, Product
  
+class CategoryListSerializer(serializers.ModelSerializer):
+
+    # En utilisant un `SerializerMethodField', il est nécessaire d'écrire une méthode
+    # nommée 'get_XXX' où XXX est le nom de l'attribut, ici 'products'
+
+
+    class Meta:
+        model = Category
+        fields = ['id', 'date_created', 'date_updated', 'name', 'products']
+
 
  # Avec cette approche, nous allons inclure dans la réponse de l'endpoint 'categories'
  # la liste des produits associés à chaque catégorie. Pour cela, nous allons utiliser un `SerializerMethodField`, au lieu
  # de recuperer les produits via une requête séparée dans la vue.
  # Cela permet d'optimiser le nombre de requêtes effectuées à la base de données
-class CategorySerializer(serializers.ModelSerializer):
+class CategoryDetailSerializer(serializers.ModelSerializer):
 
     # En utilisant un `SerializerMethodField', il est nécessaire d'écrire une méthode
     # nommée 'get_XXX' où XXX est le nom de l'attribut, ici 'products'

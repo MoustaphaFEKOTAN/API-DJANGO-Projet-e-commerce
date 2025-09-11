@@ -2,16 +2,24 @@ from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
 from rest_framework.response import Response
  
 from shop.models import Article, Category, Product
-from shop.serializers import ArticleSerializer, CategorySerializer,ProductSerializer
+from shop.serializers import ArticleSerializer, CategoryDetailSerializer, CategoryListSerializer,ProductSerializer
 
 class CategoryViewset(ReadOnlyModelViewSet):
-
-    serializer_class = CategorySerializer
  
-    # def get_queryset(self): 
-    #     return Category.objects.all() # On pourrait aussi faire comme cela pour retourner toutes les catégories
+    serializer_class = CategoryListSerializer   
+    # Ajoutons un attribut de classe qui nous permet de définir notre serializer de détail
+    detail_serializer_class = CategoryDetailSerializer
+ 
     def get_queryset(self):
-        return Category.objects.filter(active=False) # On retourne uniquement les catégories actives
+        return Category.objects.filter(active=False)
+ 
+    def get_serializer_class(self):
+    # Si l'action demandée est retrieve nous retournons le serializer de détail
+        if self.action == 'retrieve':
+            return self.detail_serializer_class
+        return super().get_serializer_class()
+
+
 
 
 #Affichage des produits en fonction de la catégorie
