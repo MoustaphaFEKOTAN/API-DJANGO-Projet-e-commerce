@@ -21,6 +21,7 @@ class TestCategory(APITestCase):
         # Nous vérifions que le status code est bien 200
         # et que les valeurs retournées sont bien celles attendues
         self.assertEqual(response.status_code, 200)
+        # Expect contient les données que nous attendons, c’est à dire uniquement la catégorie non active conforme au filtre que nous avons mis en place dans la view
         excepted = [
             {
                 'id': category.pk,
@@ -29,7 +30,7 @@ class TestCategory(APITestCase):
                 'date_updated': self.format_datetime(category.date_updated),
             }
         ]
-        self.assertEqual(excepted, response.json())
+        self.assertEqual(excepted, response.json()) #Comparaison entre les données attendues et les données reçues
 
     def test_create(self):
         # Nous vérifions qu’aucune catégorie n'existe avant de tenter d’en créer une
