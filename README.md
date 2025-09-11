@@ -1,1 +1,2 @@
-# 7192416_APIs_DRF
+Projet réalisé en suivant le cours de formation "Mettez en place une API avec Django REST Framework" sur la plateforme Openclassroom
+Si vous etes intèressé: https://openclassrooms.com/fr/courses/7192416-mettez-en-place-une-api-avec-django-rest-framework
