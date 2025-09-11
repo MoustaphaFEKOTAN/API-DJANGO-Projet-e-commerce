@@ -31,6 +31,7 @@ class ProductViewset(ReadOnlyModelViewSet):
 #Affichage des articles en fonction du produit
 class ArticleViewset(ReadOnlyModelViewSet):
 
+
     serializer_class = ArticleSerializer
 
     def get_queryset(self):
