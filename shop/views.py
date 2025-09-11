@@ -36,7 +36,7 @@ class ProductViewset(ReadOnlyModelViewSet):
             queryset = queryset.filter(category_id=category_id)
         return queryset
     
-#Affichage des articles en fonction du produit
+#Affichage des articles en fonction du produit, quand l'id du produit est passé dans l'url
 class ArticleViewset(ReadOnlyModelViewSet):
 
 

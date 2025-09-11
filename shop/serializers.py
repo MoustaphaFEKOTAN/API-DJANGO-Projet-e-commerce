@@ -11,7 +11,7 @@ class CategoryListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ['id', 'date_created', 'date_updated', 'name', 'products']
+        fields = ['id', 'date_created', 'date_updated', 'name']
 
 
  # Avec cette approche, nous allons inclure dans la réponse de l'endpoint 'categories'
