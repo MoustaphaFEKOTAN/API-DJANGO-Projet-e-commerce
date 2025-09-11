@@ -6,7 +6,7 @@ class CategorySerializer(ModelSerializer):
  
     class Meta:
         model = Category
-        fields = ['id', 'name','date_created', 'date_updated']
+        fields = ['id', 'name','date_created', 'date_updated','products']
 
 class ProductSerializer(ModelSerializer):
 
