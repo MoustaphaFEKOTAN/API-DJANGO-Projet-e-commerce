@@ -1,8 +1,8 @@
 from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
 from rest_framework.response import Response
  
-from shop.models import Category, Product
-from shop.serializers import CategorySerializer,ProductSerializer
+from shop.models import Article, Category, Product
+from shop.serializers import ArticleSerializer, CategorySerializer,ProductSerializer
 
 class CategoryViewset(ReadOnlyModelViewSet):
 
@@ -28,6 +28,18 @@ class ProductViewset(ReadOnlyModelViewSet):
             queryset = queryset.filter(category_id=category_id)
         return queryset
     
+#Affichage des articles en fonction du produit
+class ArticleViewset(ReadOnlyModelViewSet):
+
+    serializer_class = ArticleSerializer
+
+    def get_queryset(self):
+        queryset = Article.objects.all()
+        product_id = self.request.GET.get('product_id')
+        if product_id is not None:
+            queryset = queryset.filter(product_id=product_id)
+        return queryset
+
 
 #UTILISATION DE ModelViewSet POUR permettre les opérations en lecture et écriture
 # class ProductViewset(ModelViewSet):

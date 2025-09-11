@@ -29,7 +29,7 @@ class Product(models.Model):
     def __str__(self):
         return self.name
 
-
+#DIFFERENCE ENTRE PRODUCT ET ARTICLE: Un produit peut avoir plusieurs articles (ex: un t-shirt peut avoir plusieurs articles en fonction de la taille et de la couleur)
 class Article(models.Model):
 
     date_created = models.DateTimeField(auto_now_add=True)
