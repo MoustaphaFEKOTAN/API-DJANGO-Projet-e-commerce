@@ -58,12 +58,3 @@ class ArticleViewset(ReadOnlyModelViewSet):
 #     def get_queryset(self):
 #         return Product.objects.all()
     
-
-
-#UTILISATION DE APIView POUR COMPRENDRE LE FONCTIONNEMENT
-# class ProductAPIView(APIView):
-
-#     def get(self, *args, **kwargs):
-#         products = Product.objects.all()
-#         serializer = ProductSerializer(products, many=True) many ppour plusieurs objets
-#         return Response(serializer.data)
