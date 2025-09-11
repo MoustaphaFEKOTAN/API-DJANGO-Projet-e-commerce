@@ -20,15 +20,16 @@ class CategoryListSerializer(ModelSerializer):
  # Cela permet d'optimiser le nombre de requêtes effectuées à la base de données
 class CategoryDetailSerializer(serializers.ModelSerializer):
 
-    # En utilisant un `SerializerMethodField', il est nécessaire d'écrire une méthode
-    # nommée 'get_XXX' où XXX est le nom de l'attribut, ici 'products'
+    # Utilisation de  `SerializerMethodField' pour inclure les produits associés
+    
     products = serializers.SerializerMethodField()
 
     class Meta:
         model = Category
         fields = ['id', 'date_created', 'date_updated', 'name', 'products']
 
-#Sans get_products, ca affichere tous les produits sans filtre, donc on lui passe la categorie actuelle via instance 
+    # En utilisant un `SerializerMethodField', il est nécessaire d'écrire une méthode
+    # nommée 'get_XXX' où XXX est le nom de l'attribut, ici 'products'
     def get_products(self, instance):
         # Le paramètre 'instance' est l'instance de la catégorie consultée.
         # Dans le cas d'une liste, cette méthode est appelée autant de fois qu'il y a
