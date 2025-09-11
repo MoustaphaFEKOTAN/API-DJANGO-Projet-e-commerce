@@ -57,5 +57,5 @@ class ArticleViewset(ReadOnlyModelViewSet):
 
 #     def get(self, *args, **kwargs):
 #         products = Product.objects.all()
-#         serializer = ProductSerializer(products, many=True)
+#         serializer = ProductSerializer(products, many=True) many ppour plusieurs objets
 #         return Response(serializer.data)
