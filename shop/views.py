@@ -8,15 +8,36 @@ class CategoryViewset(ReadOnlyModelViewSet):
 
     serializer_class = CategorySerializer
  
+    # def get_queryset(self): 
+    #     return Category.objects.all() # On pourrait aussi faire comme cela pour retourner toutes les catégories
     def get_queryset(self):
-        return Category.objects.all()
+        return Category.objects.filter(active=False) # On retourne uniquement les catégories actives
 
-class ProductViewset(ModelViewSet):
 
+#Affichage des produits en fonction de la catégorie
+class ProductViewset(ReadOnlyModelViewSet):
+ 
     serializer_class = ProductSerializer
-
+ 
     def get_queryset(self):
-        return Product.objects.all()
+    # Nous récupérons tous les produits dans une variable nommée queryset
+        queryset = Product.objects.filter(active=False)
+        # Vérifions la présence du paramètre ‘category_id’ dans l’url et si oui alors appliquons notre filtre
+        category_id = self.request.GET.get('category_id')
+        if category_id is not None:
+            queryset = queryset.filter(category_id=category_id)
+        return queryset
+    
+
+#UTILISATION DE ModelViewSet POUR permettre les opérations en lecture et écriture
+# class ProductViewset(ModelViewSet):
+
+#     serializer_class = ProductSerializer
+
+#     def get_queryset(self):
+#         return Product.objects.all()
+    
+
 
 #UTILISATION DE APIView POUR COMPRENDRE LE FONCTIONNEMENT
 # class ProductAPIView(APIView):
