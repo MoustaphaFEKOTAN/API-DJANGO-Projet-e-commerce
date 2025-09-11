@@ -3,7 +3,7 @@ from rest_framework.serializers import ModelSerializer
  
 from shop.models import Article, Category, Product
  
-class CategoryListSerializer(serializers.ModelSerializer):
+class CategoryListSerializer(ModelSerializer):
 
     # En utilisant un `SerializerMethodField', il est nécessaire d'écrire une méthode
     # nommée 'get_XXX' où XXX est le nom de l'attribut, ici 'products'
