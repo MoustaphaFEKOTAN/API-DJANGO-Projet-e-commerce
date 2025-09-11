@@ -36,12 +36,6 @@ class CategoryViewset(ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return Category.objects.filter(active=False)
- 
-    @action(detail=True, methods=['post'])
-    def disable(self, request, pk):
-        # Nous pouvons maintenant simplement appeler la méthode disable
-        self.get_object().disable()
-        return Response()
     
     def get_serializer_class(self):
     # Si l'action demandée est retrieve(comporte un id dans l'url) nous retournons le serializer de détail

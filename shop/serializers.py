@@ -13,7 +13,12 @@ class CategoryListSerializer(ModelSerializer):
         model = Category
         fields = ['id', 'date_created', 'date_updated', 'name']
 
-
+    def validate_name(self, value):
+        # Nous vérifions que la catégorie existe
+        if Category.objects.filter(name=value).exists():
+        # En cas d'erreur, DRF nous met à disposition l'exception ValidationError
+            raise serializers.ValidationError('Category already exists')
+        return value
  # Avec cette approche, nous allons inclure dans la réponse de l'endpoint 'categories'
  # la liste des produits associés à chaque catégorie. Pour cela, nous allons utiliser un `SerializerMethodField`, au lieu
  # de recuperer les produits via une requête séparée dans la vue.
