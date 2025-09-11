@@ -5,6 +5,29 @@ from rest_framework.decorators import action
 from shop.models import Article, Category, Product
 from shop.serializers import ArticleSerializer, CategoryDetailSerializer, CategoryListSerializer,ProductSerializer
 
+class AdminCategoryViewset(ModelViewSet):
+ 
+    serializer_class = CategoryListSerializer   
+    # Ajoutons un attribut de classe qui nous permet de définir notre serializer de détail
+    detail_serializer_class = CategoryDetailSerializer
+
+    def get_queryset(self):
+        return Category.objects.filter(active=False)
+ 
+    @action(detail=True, methods=['post'])
+    def disable(self, request, pk):
+        # Nous pouvons maintenant simplement appeler la méthode disable
+        self.get_object().disable()
+        return Response()
+    
+    def get_serializer_class(self):
+    # Si l'action demandée est retrieve(comporte un id dans l'url) nous retournons le serializer de détail
+        if self.action == 'retrieve':
+            return self.detail_serializer_class
+        return super().get_serializer_class()
+
+
+
 class CategoryViewset(ReadOnlyModelViewSet):
  
     serializer_class = CategoryListSerializer   
