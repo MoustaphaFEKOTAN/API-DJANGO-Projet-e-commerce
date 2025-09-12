@@ -15,7 +15,7 @@ class AdminCategoryViewset(ModelViewSet):
 # Nous avons simplement à appliquer la permission sur le viewset
     permission_classes = [IsAuthenticated]
     def get_queryset(self):
-        return Category.objects.filter(active=False)
+        return Category.objects.filter(active=True)
  
     @action(detail=True, methods=['post'])
     def disable(self, request, pk):
