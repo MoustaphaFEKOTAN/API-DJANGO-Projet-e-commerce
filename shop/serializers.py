@@ -25,6 +25,7 @@ class CategoryListSerializer(ModelSerializer):
         # Levons une ValidationError si ça n'est pas le cas
             raise serializers.ValidationError('Name must be in description')
         return data
+    
  # Avec cette approche, nous allons inclure dans la réponse de l'endpoint 'categories'
  # la liste des produits associés à chaque catégorie. Pour cela, nous allons utiliser un `SerializerMethodField`, au lieu
  # de recuperer les produits via une requête séparée dans la vue.
