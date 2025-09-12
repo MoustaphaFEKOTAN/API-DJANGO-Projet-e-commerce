@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 
 from shop.models import Article, Category, Product
+from shop.permissions import IsAdminAuthenticated
 from shop.serializers import ArticleSerializer, CategoryDetailSerializer, CategoryListSerializer,ProductSerializer
 
 class AdminCategoryViewset(ModelViewSet):
@@ -13,7 +14,10 @@ class AdminCategoryViewset(ModelViewSet):
     detail_serializer_class = CategoryDetailSerializer
 
 # Nous avons simplement à appliquer la permission sur le viewset
-    permission_classes = [IsAuthenticated]
+    # permission_classes = [IsAuthenticated]
+    
+# On restreint l’accès aux seules personnes authentifiées et administrateurs
+    permission_classes = [IsAdminAuthenticated]
     def get_queryset(self):
         return Category.objects.filter(active=True)
  
