@@ -27,7 +27,7 @@ class CategoryListSerializer(ModelSerializer):
         return data
     
  # Avec cette approche, nous allons inclure dans la réponse de l'endpoint 'categories'
- # la liste des produits associés à chaque catégorie. Pour cela, nous allons utiliser un `SerializerMethodField`, au lieu
+ # la liste des produits en filtrant les produits actifs associés à chaque catégorie. Pour cela, nous allons utiliser un `SerializerMethodField`, au lieu
  # de recuperer les produits via une requête séparée dans la vue.
  # Cela permet d'optimiser le nombre de requêtes effectuées à la base de données
 class CategoryDetailSerializer(serializers.ModelSerializer):

@@ -4,7 +4,7 @@ from rest_framework import routers
 from shop.views import CategoryViewset, ProductViewset, ArticleViewset, AdminCategoryViewset
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-# Ici nous créons notre routeur
+# Ici nous créons notre routeur qui permet de gérer automatiquement les urls de nos viewsets pour toutes les actions standards (list, create, retrieve, update, partial_update, destroy)
 router = routers.SimpleRouter()
 # Puis lui déclarons une url basée sur le mot clé ‘category’ et notre view
 # afin que l’url générée soit celle que nous souhaitons ‘/api/category/’
