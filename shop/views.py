@@ -1,6 +1,7 @@
 from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 
 from shop.models import Article, Category, Product
 from shop.serializers import ArticleSerializer, CategoryDetailSerializer, CategoryListSerializer,ProductSerializer
@@ -11,6 +12,8 @@ class AdminCategoryViewset(ModelViewSet):
     # Ajoutons un attribut de classe qui nous permet de définir notre serializer de détail
     detail_serializer_class = CategoryDetailSerializer
 
+# Nous avons simplement à appliquer la permission sur le viewset
+    permission_classes = [IsAuthenticated]
     def get_queryset(self):
         return Category.objects.filter(active=False)
  
